@@ -1,0 +1,88 @@
+\documentclass[a4paper, 12pt, fleqn]{article}
+
+\usepackage[
+  a4paper,
+  top=3cm,      % Superior: 3cm
+  bottom=2cm,   % Inferior: 2cm
+  inner=3cm,    % Anverso: Esquerda (3cm) / Verso: Direita (3cm)
+  outer=2cm     % Anverso: Direita (2cm) / Verso: Esquerda (2cm)
+]{geometry}
+\usepackage{graphicx}           %Figuras lado a lado
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{amsmath}
+
+\usepackage{setspace}           %espaçamento entre linhas
+\usepackage{subfig}
+\usepackage{subfiles}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{xfrac}
+\usepackage[alf]{abntex2cite}   %estilo de referências
+\usepackage{nomencl}            %nomenclatura
+
+\usepackage{amsmath}            %equações
+\usepackage{array}
+\usepackage{breakcites}         %quebra link nas referências de sites
+\usepackage[labelfont=bf, labelsep=endash]{caption}  %caption config
+\usepackage{cite}               %referências
+\usepackage{color}
+\usepackage{colortbl}           %cor nas tabelas
+\usepackage{float}
+\usepackage{fourier}
+
+\makenomenclature               %nomenclatura
+\setlength{\parindent}{1,5cm}     %indentação do parágrafo em 1,5
+
+\titleformat{\section}
+{\normalfont\large\bfseries}{\thesection}{1,5em}{}
+\titleformat{\subsection}
+{\normalfont\large\bfseries\itshape}{\thesubsection}{1,5em}{}
+\titleformat{\subsubsection}
+{\normalfont\large\bfseries\itshape}{\thesubsubsection}{1,5em}{}
+
+\newcommand{\nomunit}[1]{
+\renewcommand{\nomentryend}{\hspace*{\fill}#1}}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	urlcolor=black,
+	linktoc=all,
+	urlcolor=black,
+    citecolor=black,
+    linkcolor=black
+}
+
+
+
+
+
+\begin{document}
+	
+	\fontfamily{ptm} \selectfont    %fonte do texto Times
+	\onehalfspacing                 %espaçamento entre linhas de 1,5
+	
+	
+	
+	%\subfile{Capa/TCC}
+	\subfile{PreTCC}
+	%\subfile{Capa/Trabalho}
+	\renewcommand{\contentsname}{Sumário} %renomeação do índice
+	\tableofcontents                    \newpage
+	
+	\renewcommand{\nomname}{Nomenclatura} %renomeio da nomenclatura
+	\printnomenclature                  \newpage
+	
+	\subfile{Tarefas/nomenclature}
+	\subfile{Tarefas/abstract}
+	\subfile{Tarefas/introduction}
+	\subfile{Tarefas/methodology}
+	\subfile{Tarefas/results}
+	\subfile{Tarefas/conclusion}
+	
+	\let\Section\section\def\section*#1{\Section{#1}}
+	\renewcommand{\refname}{Referências Bibliográficas}
+	\bibliography{Tarefas/reference.bib}
+\end{document}
